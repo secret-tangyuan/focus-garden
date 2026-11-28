@@ -70,7 +70,7 @@ useHead(() => {
         v-if="openPanels.settings || openPanels.garden || openPanels.todo"
         type="button"
         data-testid="aux-panel-overlay"
-        class="fixed inset-0 z-[96] cursor-default bg-slate-900/25 backdrop-blur-[1px]"
+        class="fixed inset-0 z-[96] cursor-default bg-slate-900/25"
         :aria-label="$t('settings.buttons.close')"
         @click="openPanels.closeAll()"
       />

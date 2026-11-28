@@ -81,7 +81,7 @@ onBeforeUnmount(() => {
       data-testid="dynamic-island"
     >
       <div
-        class="pointer-events-auto flex items-center gap-2 overflow-hidden rounded-full border border-white/10 bg-slate-950/90 px-3 py-1.5 text-white shadow-[0_12px_40px_rgba(15,23,42,0.32)] backdrop-blur"
+        class="pointer-events-auto flex items-center gap-2 overflow-hidden rounded-full border border-white/10 bg-slate-950 px-3 py-1.5 text-white shadow-[0_12px_40px_rgba(15,23,42,0.32)]"
       >
         <span class="relative flex h-2 w-2 shrink-0">
           <span

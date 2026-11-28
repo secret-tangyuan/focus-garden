@@ -40,7 +40,7 @@ const skip = () => {
   <Teleport to="body">
     <div
       v-if="visible"
-      class="fixed inset-0 z-[95] flex flex-col items-center justify-center gap-6 px-6 text-center backdrop-blur-sm"
+      class="fixed inset-0 z-[95] flex flex-col items-center justify-center gap-6 px-6 text-center"
       style="background-color: rgba(247, 250, 252, 0.97)"
     >
       <!-- 右上角：设置与登录，一进来就能点 -->

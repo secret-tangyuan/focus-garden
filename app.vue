@@ -216,7 +216,7 @@ const progressBarSchedules = computed(() => {
         v-if="focusMode.immersive"
         type="button"
         data-testid="immersive-exit"
-        class="fixed bottom-5 right-5 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-500 shadow-lg backdrop-blur transition hover:scale-105 hover:text-slate-800"
+        class="fixed bottom-5 right-5 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-lg transition hover:scale-105 hover:text-slate-800"
         :aria-label="$t('focus.immersive.exit')"
         @click="focusMode.exitImmersive(); immersiveReveal = null"
       >
