@@ -33,13 +33,12 @@ export function usePanelAccess () {
   })
 
   /** 身份中心地址（构建期注入，不写死域名） */
-  const authBaseUrl = computed(() => String(runtimeConfig.public.AUTH_BASE_URL || '').replace(/\/$/, ''))
+  const authBaseUrl = computed(() => String(runtimeConfig.public.IDENTITY_BASE_URL || '').replace(/\/$/, ''))
 
-  /** 登录地址：带 next 回跳到本站 */
+  /** 完整登录页地址 */
   const loginUrl = () => {
     if (!import.meta.client) { return '' }
-    const back = `${location.origin}${location.pathname}`
-    return `${authBaseUrl.value}/login?next=${encodeURIComponent(back)}`
+    return `${authBaseUrl.value}/login`
   }
 
   /** 在新标签页打开登录（不加 noopener，统一身份靠 opener 回传） */

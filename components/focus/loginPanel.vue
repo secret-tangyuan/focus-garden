@@ -81,8 +81,7 @@ const logoutAccount = async () => {
 /** 完整登录页（注册 / 忘记密码在这里） */
 const fullLoginUrl = computed(() => {
   const base = String(runtimeConfig.public.IDENTITY_BASE_URL || '').replace(/\/$/, '')
-  const back = encodeURIComponent(location.origin + location.pathname)
-  return base ? base + '/login?next=' + back : ''
+  return base ? base + '/login' : ''
 })
 
 const openFullLogin = () => {

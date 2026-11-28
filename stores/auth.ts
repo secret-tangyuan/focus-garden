@@ -199,7 +199,7 @@ export const useAuth = defineStore('auth', {
         const body = new URLSearchParams()
         body.set('username', username.trim())
         body.set('password', password)
-        body.set('next', location.origin + location.pathname)
+        body.set('origin', location.origin)
 
         const response = await fetch(endpoint, {
           method: 'POST',
@@ -221,10 +221,13 @@ export const useAuth = defineStore('auth', {
         if (data.must_change_pw) {
           this.error = '该账号需要先修改密码，请在完整登录页处理'
           this.loginOpen = false
-          window.open(
-            (data.next || location.origin) + '?change=1',
-            '_blank'
-          )
+          const base = String(config.IDENTITY_BASE_URL || '').replace(/\/$/, '')
+          const changeUrl = base
+            + '/profile/password?u=' + encodeURIComponent(username.trim())
+            + '&m=tmp'
+          if (changeUrl.startsWith('http')) {
+            window.open(changeUrl, '_blank')
+          }
           return false
         }
 
