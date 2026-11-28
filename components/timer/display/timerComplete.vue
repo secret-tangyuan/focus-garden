@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconCheck as CompleteIcon } from '@tabler/icons-vue'
+import { IconCheck as CompleteIcon } from '~~/vendor/tangyuan-ui/icons'
 </script>
 
 <template>

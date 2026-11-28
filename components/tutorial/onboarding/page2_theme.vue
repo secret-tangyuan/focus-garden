@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconBrightnessDown, IconDeviceWatch } from '@tabler/icons-vue'
+import { IconBrightnessDown, IconDeviceWatch } from '~~/vendor/tangyuan-ui/icons'
 import OnboardingPage from './onboardingPage.vue'
 import OnboardingHeader from './onboardingHeader.vue'
 import OptionGroup from '~~/components/base/optionGroup.vue'

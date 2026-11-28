@@ -8,7 +8,7 @@ import { useAuth } from '~~/stores/auth'
 import { useFocusMode } from '~~/stores/focusMode'
 import { useGardenCloud } from '~~/composables/useGardenCloud'
 import { useIsland } from '~~/stores/island'
-import { IconArrowsMaximize } from '@tabler/icons-vue'
+import { IconArrowsMaximize } from '~~/vendor/tangyuan-ui/icons'
 
 import { useTicker } from '~~/components/ticker'
 import { useWeb } from '~~/platforms/web'
@@ -287,5 +287,26 @@ body {
 .immersive-timer .timer-display {
   transform: scale(1.08);
   filter: drop-shadow(0 16px 28px rgb(47 127 224 / 10%));
+}
+</style>
+
+<style>
+/* 共用组件（登录 / 主题 / 公告）用的色板变量：与本站 Tailwind 配色对齐 */
+:root {
+  --color-surface: #ffffff;
+  --color-line: #e2e8f0;
+  --color-muted: #64748b;
+  --color-ink: #1e293b;
+  --color-ink-2: #334155;
+  --color-primary: #bbddff;
+  --dur-fast: .15s;
+  --ease: cubic-bezier(.2, 0, 0, 1);
+}
+.dark {
+  --color-surface: #1b2430;
+  --color-line: #2c3a4b;
+  --color-muted: #94a3b8;
+  --color-ink: #e2e8f0;
+  --color-ink-2: #cbd5e1;
 }
 </style>

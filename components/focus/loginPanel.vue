@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconLogin, IconLogout, IconUserCircle, IconX, IconAlertCircle, IconExternalLink } from '@tabler/icons-vue'
+import { IconLogin, IconLogout, IconUserCircle, IconX, IconAlertCircle, IconExternalLink } from '~~/vendor/tangyuan-ui/icons'
 import { useI18n } from 'vue-i18n'
 import { useAuth } from '~~/stores/auth'
 import { useIsland } from '~~/stores/island'

@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { IconMaximize, IconLeaf, IconCheck, IconSquare, IconSettings, IconLogin, IconUserCircle } from '@tabler/icons-vue'
+import { IconMaximize, IconLeaf, IconCheck, IconSquare, IconSettings, IconLogin, IconUserCircle } from '~~/vendor/tangyuan-ui/icons'
 import { TimerState, useSchedule } from '~~/stores/schedule'
 import { useFocusMode } from '~~/stores/focusMode'
 import { useSettings } from '~~/stores/settings'
 import { useHistory } from '~~/stores/history'
 import { useAuth } from '~~/stores/auth'
 import QuickPresets from '~/components/focus/quickPresets.vue'
+import ReleaseNotes from '~~/vendor/tangyuan-ui/components/ReleaseNotes.vue'
 
 const focusMode = useFocusMode()
 const scheduleStore = useSchedule()
@@ -63,6 +64,7 @@ const skip = () => {
           <IconLogin v-else :size="16" />
           {{ auth.authenticated ? $t('login.accountTitle') : (auth.expired ? $t('login.again') : $t('appbar.login')) }}
         </button>
+        <ReleaseNotes />
       </div>
 
       <img

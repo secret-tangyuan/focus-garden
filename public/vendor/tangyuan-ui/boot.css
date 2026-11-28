@@ -1,0 +1,38 @@
+/**
+ * 首屏加载层样式（站群共用一份）。
+ *
+ * 配色由各站自己的 --boot-bg 决定（站点色板不同），这里只给默认兜底值。
+ * 逻辑在同目录 boot.js：慢加载才亮，快加载一次都不闪。
+ */
+:root { --boot-bg: #0E0E12; }
+:root[data-theme="light"] { --boot-bg: #FAFAFA; }
+
+#boot {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: var(--boot-bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility 0s linear .25s;
+}
+/* 只有加载真的慢（>350ms）时 boot.js 才加 is-visible */
+#boot.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .18s ease;
+}
+#boot.is-done { opacity: 0; pointer-events: none; visibility: hidden; }
+#boot-logo {
+  width: clamp(220px, 28vw, 360px);
+  height: auto;
+  display: block;
+}
+/* 品牌蓝 #BBDDFF 一份资源适配两种主题：暗色底直接用，亮色底压成墨色 */
+:root[data-theme="light"] #boot-logo { filter: brightness(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  #boot { transition: none; }
+}

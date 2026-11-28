@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconMoodSad as IconCrash, IconRoadSign as IconLost, IconMoodConfuzed as IconOtherError, IconRefreshAlert as IconReset, IconRefresh as IconReload, IconHome as IconHome, IconBrandGithub as IconGithub, IconBrandTwitter as IconTwitter, IconMessages as IconDiscussion, IconBug as IconShowError } from '@tabler/icons-vue'
+import { IconMoodSad as IconCrash, IconRoadSign as IconLost, IconMoodConfuzed as IconOtherError, IconRefreshAlert as IconReset, IconRefresh as IconReload, IconHome as IconHome, IconBrandGithub as IconGithub, IconBrandTwitter as IconTwitter, IconMessages as IconDiscussion, IconBug as IconShowError } from '~~/vendor/tangyuan-ui/icons'
 import { useI18n } from 'vue-i18n'
 import type { Component, ComputedRef } from 'vue'
 import { ActionType } from './components/error/types'

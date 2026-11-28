@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconInfoCircle } from '@tabler/icons-vue'
+import { IconInfoCircle } from '~~/vendor/tangyuan-ui/icons'
 import OnboardingHeader from './onboardingHeader.vue'
 import OnboardingPage from './onboardingPage.vue'
 </script>

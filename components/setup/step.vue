@@ -12,7 +12,7 @@
 </template>
 
 <script>
-import { IconBellRinging } from '@tabler/icons-vue'
+import { IconBellRinging } from '~~/vendor/tangyuan-ui/icons'
 
 export default {
   components: {

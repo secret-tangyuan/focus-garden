@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconCornerDownLeft } from '@tabler/icons-vue'
+import { IconCornerDownLeft } from '~~/vendor/tangyuan-ui/icons'
 import { type Ref } from 'vue'
 import { ButtonImportance } from '../base/types/button'
 import Button from '~~/components/base/uiButton.vue'

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconBrandGithub } from '@tabler/icons-vue'
+import { IconBrandGithub } from '~~/vendor/tangyuan-ui/icons'
 import { ButtonImportance } from '../base/types/button'
 import Button from '~~/components/base/uiButton.vue'
 import { useMain } from '~~/stores/main'

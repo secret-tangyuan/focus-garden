@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconAlertTriangle } from '@tabler/icons-vue'
+import { IconAlertTriangle } from '~~/vendor/tangyuan-ui/icons'
 import { useOpenPanels } from '~~/stores/openpanels'
 
 const openPanels = useOpenPanels()

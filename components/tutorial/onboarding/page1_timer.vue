@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconClockPlay } from '@tabler/icons-vue'
+import { IconClockPlay } from '~~/vendor/tangyuan-ui/icons'
 import OnboardingPage from './onboardingPage.vue'
 import OnboardingHeader from './onboardingHeader.vue'
 import OptionGroup from '~~/components/base/optionGroup.vue'

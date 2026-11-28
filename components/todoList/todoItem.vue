@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { nextTick, type Ref, type PropType } from 'vue'
-import { IconMenu, IconTrash, IconPencil } from '@tabler/icons-vue'
+import { IconMenu, IconTrash, IconPencil } from '~~/vendor/tangyuan-ui/icons'
 import { ButtonImportance } from '../base/types/button'
 import { TaskState, useTasklist, type Task } from '~~/stores/tasklist'
 import { useSettings, ColorMethod } from '~~/stores/settings'

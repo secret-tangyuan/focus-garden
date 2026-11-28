@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconExclamationCircle } from '@tabler/icons-vue'
+import { IconExclamationCircle } from '~~/vendor/tangyuan-ui/icons'
 import { ButtonImportance, ButtonTheme } from '../base/types/button'
 import Button from '~~/components/base/uiButton.vue'
 import PopupSheet from '@/components/base/popupSheet.vue'

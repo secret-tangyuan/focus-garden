@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconClockPlay } from '@tabler/icons-vue'
+import { IconClockPlay } from '~~/vendor/tangyuan-ui/icons'
 import { useSettings } from '~~/stores/settings';
 
 const settingsStore = useSettings()

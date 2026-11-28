@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconPlayerPlay, IconPlayerPause, IconPlayerStop, IconPlayerTrackNext } from '@tabler/icons-vue'
+import { IconPlayerPlay, IconPlayerPause, IconPlayerStop, IconPlayerTrackNext } from '~~/vendor/tangyuan-ui/icons'
 import { useI18n } from 'vue-i18n'
 import { ButtonImportance, ButtonTheme } from '~~/components/base/types/button'
 import CButton from '~~/components/base/uiButton.vue'

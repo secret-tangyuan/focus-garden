@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconMaximize, IconAlertTriangle } from '@tabler/icons-vue'
+import { IconMaximize, IconAlertTriangle } from '~~/vendor/tangyuan-ui/icons'
 import { useI18n } from 'vue-i18n'
 import { TimerState, useSchedule } from '~~/stores/schedule'
 import { useFocusMode } from '~~/stores/focusMode'

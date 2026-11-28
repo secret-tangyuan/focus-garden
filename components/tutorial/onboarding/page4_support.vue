@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconHeartHandshake } from '@tabler/icons-vue'
+import { IconHeartHandshake } from '~~/vendor/tangyuan-ui/icons'
 import OnboardingHeader from './onboardingHeader.vue'
 import OnboardingPage from './onboardingPage.vue'
 </script>

@@ -1,5 +1,5 @@
 <script setup>
-import { IconSettings, IconChecklist, IconTrees, IconLogin, IconUserCircle, IconMaximizeOff, IconArrowsMinimize } from '@tabler/icons-vue'
+import { IconSettings, IconChecklist, IconTrees, IconLogin, IconUserCircle, IconMaximizeOff, IconArrowsMinimize } from '~~/vendor/tangyuan-ui/icons'
 import { useI18n } from 'vue-i18n'
 import { ButtonImportance, ButtonTheme } from './base/types/button'
 import CButton from '~~/components/base/uiButton.vue'

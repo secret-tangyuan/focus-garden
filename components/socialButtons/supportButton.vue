@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Component, PropType } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { IconBrandGithub as GitHub, IconCoffee as Coffee } from '@tabler/icons-vue'
+import { IconBrandGithub as GitHub, IconCoffee as Coffee } from '~~/vendor/tangyuan-ui/icons'
 
 const { t } = useI18n()
 

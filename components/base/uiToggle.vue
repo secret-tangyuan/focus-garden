@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconCheck, IconX } from '@tabler/icons-vue'
+import { IconCheck, IconX } from '~~/vendor/tangyuan-ui/icons'
 
 const props = defineProps({
   value: {

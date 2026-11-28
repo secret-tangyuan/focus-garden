@@ -2,7 +2,7 @@
 import {
   IconX, IconTrees, IconClock, IconFlame, IconTrash, IconList, IconLogin, IconCheck,
   IconSun, IconDroplet, IconPlant2, IconLock, IconChevronRight, IconLeaf
-} from '@tabler/icons-vue'
+} from '~~/vendor/tangyuan-ui/icons'
 import {
   PLANT_SPECIES, SPECIES_ORDER, PLANT_COST, MAX_STAGE, WATER_LIMIT,
   useGarden, type PlantSpecies

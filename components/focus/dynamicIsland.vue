@@ -7,7 +7,7 @@ import {
   IconRefresh,
   IconTrees,
   IconUserCircle
-} from '@tabler/icons-vue'
+} from '~~/vendor/tangyuan-ui/icons'
 import { useIsland, type IslandTone } from '~~/stores/island'
 import { useOpenPanels } from '~~/stores/openpanels'
 

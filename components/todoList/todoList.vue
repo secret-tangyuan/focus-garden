@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconX } from '@tabler/icons-vue'
+import { IconX } from '~~/vendor/tangyuan-ui/icons'
 
 import { ButtonImportance, ButtonTheme } from '../base/types/button'
 import ControlButton from '~~/components/base/uiButton.vue'
