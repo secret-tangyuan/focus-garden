@@ -23,10 +23,17 @@ import { IconUser } from '../icons'
 import { loadSession, useSessionState } from '../lib/session'
 const { t } = useI18n()
 
+/** 卡片底纹用的品牌 logo；站点可传自己的。 */
+withDefaults(defineProps<{ brandUrl?: string }>(), {
+  brandUrl: '/vendor/tangyuan-ui/media/boot-logo-v2.webp',
+})
+
 const session = useSessionState()
 const profile = ref<Profile | null>(null)
 const open = ref(false)
 const busy = ref(false)
+/** 点开的面板不因鼠标移开而关闭（触屏与键盘用户靠它） */
+const pinned = ref(false)
 
 const root = ref<HTMLElement | null>(null)
 
@@ -42,11 +49,11 @@ const roleLabel = computed(() => (isAdmin.value ? t('UserMenu.007') : t('UserMen
 function onDocumentClick(event: MouseEvent) {
   if (!open.value) return
   const target = event.target as Node
-  if (root.value && !root.value.contains(target)) open.value = false
+  if (root.value && !root.value.contains(target)) closeAll()
 }
 
 function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && open.value) open.value = false
+  if (event.key === 'Escape' && open.value) closeAll()
 }
 
 /** 用当前会话刷新身份显示（登录后、退出后共用）。 */
@@ -79,7 +86,48 @@ onBeforeUnmount(() => {
 
 
 function toggle() {
-  open.value = !open.value
+  // 已经锁定打开时再点一下才收起；只是悬停展开的话，点一下是「锁定」
+  if (pinned.value) {
+    closeAll()
+    return
+  }
+  pinned.value = true
+  open.value = true
+}
+
+/** 悬停即开，移开即关（除非是点开的）。 */
+let closeTimer: number | undefined
+
+function onEnter() {
+  if (closeTimer) {
+    window.clearTimeout(closeTimer)
+    closeTimer = undefined
+  }
+  if (pinned.value) return
+  open.value = true
+}
+
+function onLeave() {
+  if (pinned.value) return
+  // 延迟关闭：斜着移向面板时会短暂离开组件，直接关会把面板闪没
+  if (closeTimer) window.clearTimeout(closeTimer)
+  closeTimer = window.setTimeout(() => {
+    closeTimer = undefined
+    open.value = false
+  }, 180)
+}
+
+/** 焦点移到组件外面才收；移到面板或桥上不算。 */
+function onFocusOut(event: FocusEvent) {
+  if (pinned.value) return
+  const next = event.relatedTarget as Node | null
+  if (next && root.value && root.value.contains(next)) return
+  open.value = false
+}
+
+function closeAll() {
+  pinned.value = false
+  open.value = false
 }
 
 /**
@@ -111,13 +159,20 @@ async function signOut() {
   }
   session.value = { authenticated: false }
   profile.value = null
-  open.value = false
+  closeAll()
   busy.value = false
 }
 </script>
 
 <template>
-  <div ref="root" class="user-menu">
+  <div
+    ref="root"
+    class="user-menu"
+    @mouseenter="onEnter"
+    @mouseleave="onLeave"
+    @focusin="onEnter"
+    @focusout="onFocusOut"
+  >
                        
     <button v-if="!loggedIn && !isHidden('UserMenu.002')" class="user-menu__login" type="button" @click="goLogin">
       <span class="user-menu__login-icon" aria-hidden="true">
@@ -142,9 +197,9 @@ async function signOut() {
         />
       </button>
 
-      <transition name="user-menu-pop">
         <section v-if="open" class="user-panel" role="dialog" :aria-label="t('UserMenu.001')">
-          <header class="user-panel__head">
+          <header class="user-panel__hero">
+            <img class="user-panel__brand" :src="brandUrl" alt="" aria-hidden="true" />
             <UserIdentity
               :avatar="avatarSrc"
               :name="name"
@@ -165,7 +220,6 @@ async function signOut() {
             <button v-if="!isHidden('UserMenu.006')" class="user-link user-link--muted" type="button" @click="signOut">{{ t('UserMenu.006') }}</button>
           </footer>
         </section>
-      </transition>
     </template>
   </div>
 </template>
@@ -217,21 +271,42 @@ async function signOut() {
 .user-menu__chip:active { transform: translateY(0); }
 
 /* ---------- 面板 ---------- */
+
 .user-panel {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
-  width: 300px;
+  width: 306px;
   max-width: calc(100vw - 32px);
-  padding: 14px;
-  border-radius: 18px;
-  display: grid;
-  gap: 12px;
+  border-radius: 14px;
+  overflow: hidden;
   color: var(--color-ink, #1b1b20);
   background: var(--color-surface, #ffffff);
   border: 1px solid var(--color-line, #d9d9de);
-  box-shadow: none;
+  box-shadow: 0 18px 40px rgba(28, 74, 118, .18);
   z-index: 50;
+}
+
+/* 卡片头部：品牌 logo 做底纹 + 淡色渐变，做出卡片的层次 */
+.user-panel__hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 14px;
+  /* 纯色底，不用渐变 */
+  background: color-mix(in srgb, var(--color-primary, #bbddff) 14%, var(--color-surface, #ffffff));
+  border-bottom: 1px solid var(--color-line, #d9d9de);
+}
+.user-panel__brand {
+  position: absolute;
+  right: -14px;
+  top: -18px;
+  width: 116px;
+  opacity: .16;
+  pointer-events: none;
+  user-select: none;
 }
 
 .user-panel__head {
@@ -250,7 +325,7 @@ async function signOut() {
   background: color-mix(in srgb, var(--color-primary, #bbddff) 55%, transparent);
 }
 
-.user-panel__body { display: grid; gap: 9px; }
+.user-panel__body { display: grid; gap: 9px; padding: 14px 16px; }
 .user-panel__hint {
   margin: 0 0 2px;
   font-size: 12px;
@@ -287,15 +362,11 @@ async function signOut() {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  padding-top: 10px;
+  padding: 12px 16px 14px;
   border-top: 1px solid var(--color-line, #d9d9de);
+  background: color-mix(in srgb, var(--color-bg, #f7fafc) 55%, transparent);
 }
 
-/* 面板出场：轻微上浮 + 淡入 */
-.user-menu-pop-enter-active { transition: opacity var(--dur-base, .3s) var(--ease, cubic-bezier(.2, 0, 0, 1)), transform var(--dur-base, .3s) var(--ease, cubic-bezier(.2, 0, 0, 1)); }
-.user-menu-pop-leave-active { transition: opacity var(--dur-fast, .15s) var(--ease, cubic-bezier(.2, 0, 0, 1)), transform var(--dur-fast, .15s) var(--ease, cubic-bezier(.2, 0, 0, 1)); }
-.user-menu-pop-enter-from,
-.user-menu-pop-leave-to { opacity: 0; transform: translateY(-6px) scale(.98); }
 </style>
 
 

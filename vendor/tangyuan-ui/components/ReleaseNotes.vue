@@ -18,6 +18,8 @@ const releases = ref<Release[]>([])
 const open = ref(false)
 const root = ref<HTMLElement | null>(null)
 const unread = ref(false)
+/** 点击打开后不因鼠标移开而关闭（触屏、键盘用户靠它） */
+const pinned = ref(false)
 
 const latest = computed(() => (releases.value.length ? releases.value[0] : null))
 
@@ -55,11 +57,52 @@ async function load() {
 }
 
 function toggle() {
-  open.value = !open.value
-  if (open.value && latest.value) {
+  // 已经锁定打开时再点一下才收起；只是悬停展开的话，点一下是「锁定」
+  if (pinned.value) {
+    closeAll()
+    return
+  }
+  pinned.value = true
+  open.value = true
+  if (latest.value) {
     unread.value = false
     writeSeen(latest.value.id)
   }
+}
+
+/** 悬停即开；移开即关（除非是点开的）。 */
+let closeTimer: number | undefined
+
+function onEnter() {
+  if (closeTimer) {
+    window.clearTimeout(closeTimer)
+    closeTimer = undefined
+  }
+  if (pinned.value) return
+  open.value = true
+}
+
+function onLeave() {
+  if (pinned.value) return
+  // 延迟关闭：斜着移向面板时会短暂离开组件，直接关会把面板闪没
+  if (closeTimer) window.clearTimeout(closeTimer)
+  closeTimer = window.setTimeout(() => {
+    closeTimer = undefined
+    open.value = false
+  }, 180)
+}
+
+/** 焦点移到组件外面才收；移到面板或桥上不算。 */
+function onFocusOut(event: FocusEvent) {
+  if (pinned.value) return
+  const next = event.relatedTarget as Node | null
+  if (next && root.value && root.value.contains(next)) return
+  open.value = false
+}
+
+function closeAll() {
+  pinned.value = false
+  open.value = false
 }
 
 function fmt(ts: number): string {
@@ -70,11 +113,11 @@ function fmt(ts: number): string {
 
 function onDocClick(event: MouseEvent) {
   if (!open.value) return
-  if (root.value && !root.value.contains(event.target as Node)) open.value = false
+  if (root.value && !root.value.contains(event.target as Node)) closeAll()
 }
 
 function onKey(event: KeyboardEvent) {
-  if (event.key === 'Escape') open.value = false
+  if (event.key === 'Escape') closeAll()
 }
 
 onMounted(() => {
@@ -84,13 +127,22 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  if (closeTimer) window.clearTimeout(closeTimer)
   document.removeEventListener('click', onDocClick)
   document.removeEventListener('keydown', onKey)
 })
 </script>
 
 <template>
-  <div v-if="latest" ref="root" class="rel">
+  <div
+    v-if="latest"
+    ref="root"
+    class="rel"
+    @mouseenter="onEnter"
+    @mouseleave="onLeave"
+    @focusin="onEnter"
+    @focusout="onFocusOut"
+  >
     <button
       class="rel__btn"
       type="button"
@@ -98,8 +150,7 @@ onBeforeUnmount(() => {
       aria-label="更新公告"
       @click.stop="toggle"
     >
-      <IconSpeakerphone class="rel__icon" :size="15" />
-      <span class="rel__label">更新公告</span>
+      <IconSpeakerphone class="rel__icon" :size="16" />
       <span v-if="unread" class="rel__dot" aria-hidden="true"></span>
     </button>
 
@@ -153,11 +204,16 @@ onBeforeUnmount(() => {
 .rel__btn:focus-visible { outline: 2px solid var(--color-primary, #bbddff); outline-offset: 2px; }
 .rel__icon { flex: none; }
 .rel__dot {
+  position: absolute;
+  top: 5px;
+  right: 6px;
   width: 5px;
   height: 5px;
   border-radius: 50%;
   background: var(--color-primary, #bbddff);
+  box-shadow: 0 0 0 2px var(--color-surface, #ffffff);
 }
+
 .rel__panel {
   position: absolute;
   top: calc(100% + 10px);
@@ -168,16 +224,10 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-rows: auto 1fr;
   border: 1px solid var(--color-line, #d9d9de);
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--color-surface, #ffffff);
-  box-shadow: none;
+  box-shadow: 0 18px 40px rgba(28, 74, 118, .18);
   overflow: hidden;
-  transform-origin: top right;
-  animation: rel-in .18s var(--ease, cubic-bezier(.2, 0, 0, 1));
-}
-@keyframes rel-in {
-  from { opacity: 0; transform: scale(.96) translateY(-4px); }
-  to { opacity: 1; transform: none; }
 }
 .rel__head {
   display: flex;
@@ -208,10 +258,4 @@ onBeforeUnmount(() => {
 .rel__item-head span { font-size: 11px; color: var(--color-muted, #6b6b76); }
 .rel__notes { margin: 6px 0 0; padding-left: 16px; font-size: 12px; color: var(--color-muted, #6b6b76); display: grid; gap: 3px; }
 .rel__none { margin: 6px 0 0; font-size: 11.5px; color: var(--color-muted, #6b6b76); }
-
-/* 窄屏：只留喇叭图标，避免把顶栏挤爆 */
-@media (max-width: 480px) {
-  .rel__label { display: none; }
-  .rel__btn { padding: 0 9px; }
-}
 </style>

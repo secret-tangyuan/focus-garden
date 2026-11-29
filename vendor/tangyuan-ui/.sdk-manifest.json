@@ -2,10 +2,10 @@
   "sdk": "packages/tangyuan-ui",
   "version": "1.0.0",
   "files": {
-    "components/ReleaseNotes.vue": "a38be7f7ddba5e1f1dca4d45a986878b111ee9568129596efc8c42eadab273c8",
+    "components/ReleaseNotes.vue": "85223a250f01739f14469e0f4f13f1242fa2f63ccf13d9e72f17df974bdf3db9",
     "components/ThemeToggle.vue": "fb7f59a214b32c81222ba5ad662890e25f7cde7fc043cf9886520662dc256170",
     "components/UserIdentity.vue": "6b8fcc8eb96043882b4ba96b49f9ef41e569a7c096d90e036e500019561f969a",
-    "components/UserMenu.vue": "6012516ef2b3c6a2f88f17bd56b718f7a1ecc7d1232214f55822c450f94c004e",
+    "components/UserMenu.vue": "677324db433d6f0d6d15c3564a87d89ac0300b41261dabda1d7df1ac1873a0ff",
     "composables/useTheme.ts": "d87f043cd2163fadd269231677540213b85884025e987e834fde4ad842f9fee1",
     "icons/index.ts": "0e43566a084f706e59dbc35216853aa419db4a8a84d1b28f66d786f3ace77647",
     "lib/auth.ts": "8d3c3db7f32def8679034c8f85cd9c5878b762cef966c5530c16a01cc88a3f90",
