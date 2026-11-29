@@ -32,10 +32,6 @@ function effectiveStored(): ThemeMode | null {
   return null
 }
 
-function effectiveSystem(): ThemeMode {
-  if (typeof window === 'undefined' || !window.matchMedia) return 'dark'
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
 
 const SITE_DEFAULT: ThemeMode = 'dark'
 

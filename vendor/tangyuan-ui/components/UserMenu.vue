@@ -11,14 +11,11 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
-  AuthError,
   authUrl,
-  fetchProfile,
   loginUrl,
   logout as authLogout,
   openAuthLoginTab,
   type Profile,
-  type Session,
 } from '../lib/auth'
 import UserIdentity from './UserIdentity.vue'
 import { isHidden } from '../lib/hidden'
@@ -80,14 +77,6 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKeydown)
 })
 
-async function loadProfile() {
-  try {
-    const res = await fetchProfile()
-    profile.value = res.profile
-  } catch (err) {
-    if (err instanceof AuthError && err.status === 401) session.value = { authenticated: false }
-  }
-}
 
 function toggle() {
   open.value = !open.value

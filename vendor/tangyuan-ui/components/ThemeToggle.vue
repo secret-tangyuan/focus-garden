@@ -2,10 +2,32 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useTheme } from '../composables/useTheme'
-import { IconMoon, IconSun } from '../icons'
+import { IconChevronDown, IconMoon, IconSun } from '../icons'
 const { t } = useI18n()
 
+/** 可选主题：站点有更多主题时传进来，按钮右边才出现下箭头。 */
+interface ThemeOption {
+  id: string
+  label: string
+}
+
+const props = withDefaults(defineProps<{ themes?: ThemeOption[] }>(), { themes: () => [] })
+const emit = defineEmits<{ (e: 'select', id: string): void }>()
+
 const { theme, toggle } = useTheme()
+
+const menuOpen = ref(false)
+const wrapEl = ref<HTMLElement | null>(null)
+
+function onDocClick(event: MouseEvent) {
+  if (!menuOpen.value) return
+  if (wrapEl.value && !wrapEl.value.contains(event.target as Node)) menuOpen.value = false
+}
+
+function pick(id: string) {
+  menuOpen.value = false
+  emit('select', id)
+}
 
 /**
  * 滑块行程自动计算：轨道内宽 − 两侧内边距 − 滑块宽度。
@@ -29,8 +51,13 @@ onMounted(() => {
   measure()
   ro = new ResizeObserver(measure)
   if (root.value) ro.observe(root.value)
+  document.addEventListener('click', onDocClick)
 })
-onBeforeUnmount(() => { ro?.disconnect(); ro = null })
+onBeforeUnmount(() => {
+  ro?.disconnect()
+  ro = null
+  document.removeEventListener('click', onDocClick)
+})
 
 function onClick(e: MouseEvent) {
                   
@@ -43,25 +70,52 @@ function onClick(e: MouseEvent) {
 </script>
 
 <template>
-  <button
-    ref="root"
-    class="theme-toggle"
-    type="button"
-    :style="{ '--travel': travel }"
-    role="switch"
-    data-no-flip
-    :aria-checked="theme === 'dark'"
-    :aria-label="t('ThemeToggle.001')"
-    @click="onClick"
-  >
-    <span class="theme-toggle__thumb" aria-hidden="true" />
-    <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
-      <IconSun :size="14" />
-    </span>
-    <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
-      <IconMoon :size="14" />
-    </span>
-  </button>
+  <div ref="wrapEl" class="theme-toggle-wrap">
+    <button
+      ref="root"
+      class="theme-toggle"
+      type="button"
+      :style="{ '--travel': travel }"
+      role="switch"
+      data-no-flip
+      :aria-checked="theme === 'dark'"
+      :aria-label="t('ThemeToggle.001')"
+      @click="onClick"
+    >
+      <span class="theme-toggle__thumb" aria-hidden="true" />
+      <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+        <IconSun :size="14" />
+      </span>
+      <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+        <IconMoon :size="14" />
+      </span>
+    </button>
+
+    <!-- 更多主题的下箭头：站点没有额外主题时整块不渲染 -->
+    <button
+      v-if="props.themes.length"
+      class="theme-toggle__caret"
+      type="button"
+      :aria-expanded="menuOpen"
+      aria-label="切换主题"
+      @click.stop="menuOpen = !menuOpen"
+    >
+      <IconChevronDown :size="12" />
+    </button>
+
+    <div v-if="menuOpen && props.themes.length" class="theme-toggle__menu" role="menu">
+      <button
+        v-for="item in props.themes"
+        :key="item.id"
+        class="theme-toggle__menu-item"
+        type="button"
+        role="menuitem"
+        @click="pick(item.id)"
+      >
+        {{ item.label }}
+      </button>
+    </div>
+  </div>
 </template>
 
 <style scoped>
@@ -169,5 +223,61 @@ function onClick(e: MouseEvent) {
   }
 }
 
+
+
+/* 容器：开关与下箭头并排，窄屏时也不换行 */
+.theme-toggle-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+/* 下箭头：只在有更多主题时出现 */
+.theme-toggle__caret {
+  width: 24px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--color-line, #d9d9de);
+  border-radius: 999px;
+  background: var(--color-surface, #ffffff);
+  color: var(--color-muted, #6b6b76);
+  cursor: pointer;
+  transition: color var(--dur-fast, .15s) var(--ease, cubic-bezier(.2, 0, 0, 1)),
+    border-color var(--dur-fast, .15s) var(--ease, cubic-bezier(.2, 0, 0, 1));
+}
+.theme-toggle__caret:hover { color: var(--color-ink, #1b1b20); border-color: var(--color-ink, #1b1b20); }
+.theme-toggle__caret:focus-visible { outline: 2px solid var(--color-primary, #bbddff); outline-offset: 2px; }
+
+.theme-toggle__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 140px;
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border: 1px solid var(--color-line, #d9d9de);
+  border-radius: 10px;
+  background: var(--color-surface, #ffffff);
+  box-shadow: none;
+}
+.theme-toggle__menu-item {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-ink-2, #45454f);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.theme-toggle__menu-item:hover { background: var(--color-bg, #f7fafc); color: var(--color-ink, #1b1b20); }
 
 </style>

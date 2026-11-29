@@ -208,4 +208,10 @@ onBeforeUnmount(() => {
 .rel__item-head span { font-size: 11px; color: var(--color-muted, #6b6b76); }
 .rel__notes { margin: 6px 0 0; padding-left: 16px; font-size: 12px; color: var(--color-muted, #6b6b76); display: grid; gap: 3px; }
 .rel__none { margin: 6px 0 0; font-size: 11.5px; color: var(--color-muted, #6b6b76); }
+
+/* 窄屏：只留喇叭图标，避免把顶栏挤爆 */
+@media (max-width: 480px) {
+  .rel__label { display: none; }
+  .rel__btn { padding: 0 9px; }
+}
 </style>

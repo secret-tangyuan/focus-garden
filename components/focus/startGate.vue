@@ -45,14 +45,14 @@ const skip = () => {
       style="background-color: rgba(247, 250, 252, 0.97)"
     >
       <!-- 右上角：设置与登录，一进来就能点 -->
-      <div class="absolute right-5 top-5 flex items-center gap-2">
+      <div class="gate-corner absolute right-5 top-5 flex items-center gap-2">
         <button
           class="flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-2 text-xs font-bold text-slate-500 shadow-sm transition hover:bg-white hover:text-slate-800"
           :aria-label="$t('appbar.settings')"
           @click="requestAccess('settings', $event.currentTarget.getBoundingClientRect())"
         >
           <IconSettings :size="16" />
-          {{ $t('appbar.settings') }}
+          <span class="gate-corner__label">{{ $t('appbar.settings') }}</span>
         </button>
         <button
           v-if="auth.identityReady"
@@ -62,7 +62,7 @@ const skip = () => {
         >
           <IconUserCircle v-if="auth.authenticated" :size="16" />
           <IconLogin v-else :size="16" />
-          {{ auth.authenticated ? $t('login.accountTitle') : (auth.expired ? $t('login.again') : $t('appbar.login')) }}
+          <span class="gate-corner__label">{{ auth.authenticated ? $t('login.accountTitle') : (auth.expired ? $t('login.again') : $t('appbar.login')) }}</span>
         </button>
         <ReleaseNotes />
       </div>
@@ -120,3 +120,12 @@ const skip = () => {
     </div>
   </Teleport>
 </template>
+
+<style scoped>
+/* 窄屏：右上角按钮组只留图标，避免和顶部中间的计时胶囊撞在一起 */
+@media (max-width: 520px) {
+  .gate-corner { right: 10px; top: 10px; gap: 6px; }
+  .gate-corner__label { display: none; }
+  .gate-corner :deep(button) { padding: 8px; }
+}
+</style>
