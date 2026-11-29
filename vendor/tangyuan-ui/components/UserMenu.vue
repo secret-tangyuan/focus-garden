@@ -304,16 +304,17 @@ async function signOut() {
   align-items: center;
   gap: 10px;
   padding: 16px 16px 14px;
+  overflow: hidden;
   /* 纯色底，不用渐变 */
   background: color-mix(in srgb, var(--color-primary, #bbddff) 14%, var(--color-surface, #ffffff));
   border-bottom: 1px solid var(--color-line, #d9d9de);
 }
 .user-panel__brand {
   position: absolute;
-  right: -14px;
-  top: -18px;
-  width: 116px;
-  opacity: .16;
+  right: -26px;
+  bottom: -30px;
+  width: 132px;
+  opacity: .12;
   pointer-events: none;
   user-select: none;
 }
@@ -325,13 +326,15 @@ async function signOut() {
   gap: 10px;
 }
 .user-panel__role {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 10px;
   letter-spacing: .06em;
   padding: 3px 8px;
   border-radius: 999px;
-  color: var(--color-ink-2, #45454f);
-  background: color-mix(in srgb, var(--color-primary, #bbddff) 55%, transparent);
+  color: var(--color-on-primary, #0d2a47);
+  background: var(--color-primary, #bbddff);
 }
 
 .user-panel__body { display: grid; gap: 9px; padding: 14px 16px; }
