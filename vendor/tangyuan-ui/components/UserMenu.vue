@@ -199,8 +199,8 @@ async function signOut() {
 
         <transition name="user-menu-pop">
           <section v-if="open" class="user-panel" role="dialog" :aria-label="t('UserMenu.001')">
+            <img class="user-panel__brand" :src="brandUrl" alt="" aria-hidden="true" />
             <header class="user-panel__hero">
-              <img class="user-panel__brand" :src="brandUrl" alt="" aria-hidden="true" />
               <UserIdentity
                 :avatar="avatarSrc"
                 :name="name"
@@ -297,8 +297,11 @@ async function signOut() {
 }
 
 /* 卡片头部：品牌 logo 做底纹 + 淡色渐变，做出卡片的层次 */
+.user-panel__hero,
+.user-panel__body,
+.user-panel__foot { position: relative; z-index: 1; }
+
 .user-panel__hero {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -309,12 +312,14 @@ async function signOut() {
   background: color-mix(in srgb, var(--color-primary, #bbddff) 14%, var(--color-surface, #ffffff));
   border-bottom: 1px solid var(--color-line, #d9d9de);
 }
+/* 品牌底纹：放在卡片左下角空白处，不与徽标、昵称、按钮、链接重叠 */
 .user-panel__brand {
   position: absolute;
-  right: -26px;
-  bottom: -30px;
-  width: 132px;
+  right: -16px;
+  bottom: -18px;
+  width: 104px;
   opacity: .12;
+  z-index: 0;
   pointer-events: none;
   user-select: none;
 }
