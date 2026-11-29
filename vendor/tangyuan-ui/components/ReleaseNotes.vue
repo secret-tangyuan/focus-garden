@@ -228,6 +228,12 @@ onBeforeUnmount(() => {
   background: var(--color-surface, #ffffff);
   box-shadow: 0 18px 40px rgba(28, 74, 118, .18);
   overflow: hidden;
+  transform-origin: top right;
+  animation: rel-in .18s var(--ease, cubic-bezier(.2, 0, 0, 1));
+}
+@keyframes rel-in {
+  from { opacity: 0; transform: scale(.94) translateY(-6px); }
+  to { opacity: 1; transform: none; }
 }
 .rel__head {
   display: flex;

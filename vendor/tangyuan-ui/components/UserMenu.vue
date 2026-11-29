@@ -25,7 +25,7 @@ const { t } = useI18n()
 
 /** 卡片底纹用的品牌 logo；站点可传自己的。 */
 withDefaults(defineProps<{ brandUrl?: string }>(), {
-  brandUrl: '/vendor/tangyuan-ui/media/boot-logo-v2.webp',
+  brandUrl: '/vendor/tangyuan-ui/brand/logo.svg',
 })
 
 const session = useSessionState()
@@ -197,29 +197,31 @@ async function signOut() {
         />
       </button>
 
-        <section v-if="open" class="user-panel" role="dialog" :aria-label="t('UserMenu.001')">
-          <header class="user-panel__hero">
-            <img class="user-panel__brand" :src="brandUrl" alt="" aria-hidden="true" />
-            <UserIdentity
-              :avatar="avatarSrc"
-              :name="name"
-              :username="username"
-              size="md"
-              show-username
-            />
-            <span class="user-panel__role">{{ roleLabel }}</span>
-          </header>
+        <transition name="user-menu-pop">
+          <section v-if="open" class="user-panel" role="dialog" :aria-label="t('UserMenu.001')">
+            <header class="user-panel__hero">
+              <img class="user-panel__brand" :src="brandUrl" alt="" aria-hidden="true" />
+              <UserIdentity
+                :avatar="avatarSrc"
+                :name="name"
+                :username="username"
+                size="md"
+                show-username
+              />
+              <span class="user-panel__role">{{ roleLabel }}</span>
+            </header>
 
-          <div class="user-panel__body">
-            <p v-if="!isHidden('UserMenu.003')" class="user-panel__hint">{{ t('UserMenu.003') }}</p>
-            <button v-if="!isHidden('UserMenu.004')" class="user-primary" type="button" @click="goAuth('/profile')">{{ t('UserMenu.004') }}</button>
-          </div>
+            <div class="user-panel__body">
+              <p v-if="!isHidden('UserMenu.003')" class="user-panel__hint">{{ t('UserMenu.003') }}</p>
+              <button v-if="!isHidden('UserMenu.004')" class="user-primary" type="button" @click="goAuth('/profile')">{{ t('UserMenu.004') }}</button>
+            </div>
 
-          <footer class="user-panel__foot">
-            <button v-if="isAdmin && !isHidden('UserMenu.005')" class="user-link" type="button" @click="goAuth('/admin')">{{ t('UserMenu.005') }}</button>
-            <button v-if="!isHidden('UserMenu.006')" class="user-link user-link--muted" type="button" @click="signOut">{{ t('UserMenu.006') }}</button>
-          </footer>
-        </section>
+            <footer class="user-panel__foot">
+              <button v-if="isAdmin && !isHidden('UserMenu.005')" class="user-link" type="button" @click="goAuth('/admin')">{{ t('UserMenu.005') }}</button>
+              <button v-if="!isHidden('UserMenu.006')" class="user-link user-link--muted" type="button" @click="signOut">{{ t('UserMenu.006') }}</button>
+              </footer>
+          </section>
+        </transition>
     </template>
   </div>
 </template>
@@ -271,6 +273,13 @@ async function signOut() {
 .user-menu__chip:active { transform: translateY(0); }
 
 /* ---------- 面板 ---------- */
+
+/* 面板出场：从触发按钮位置淡入并放大 */
+.user-menu-pop-enter-active { transition: opacity var(--dur-base, .3s) var(--ease, cubic-bezier(.2, 0, 0, 1)), transform var(--dur-base, .3s) var(--ease, cubic-bezier(.2, 0, 0, 1)); }
+.user-menu-pop-leave-active { transition: opacity var(--dur-fast, .15s) var(--ease, cubic-bezier(.2, 0, 0, 1)), transform var(--dur-fast, .15s) var(--ease, cubic-bezier(.2, 0, 0, 1)); }
+.user-menu-pop-enter-from,
+.user-menu-pop-leave-to { opacity: 0; transform: scale(.94) translateY(-6px); }
+.user-menu-pop { transform-origin: top right; }
 
 .user-panel {
   position: absolute;
