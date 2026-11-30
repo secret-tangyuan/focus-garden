@@ -4,8 +4,21 @@
  * 配色由各站自己的 --boot-bg 决定（站点色板不同），这里只给默认兜底值。
  * 逻辑在同目录 boot.js：慢加载才亮，快加载一次都不闪。
  */
-:root { --boot-bg: #0E0E12; }
-:root[data-theme="light"] { --boot-bg: #FAFAFA; }
+:root { --boot-bg: #0E0E12; --boot-ink: rgba(255, 255, 255, .6); }
+:root[data-theme="light"] { --boot-bg: #FAFAFA; --boot-ink: rgba(0, 0, 0, .45); }
+
+/* 加载超过 1s 时的提示 */
+.boot-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8%;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: var(--boot-ink);
+}
 
 #boot {
   position: fixed;

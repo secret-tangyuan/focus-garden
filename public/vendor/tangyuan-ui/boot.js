@@ -16,9 +16,12 @@
   var THEME_KEY = 'secret-tangyuan:theme'
   /** 超过这个时间还没就绪，才把加载层亮出来（快的时候完全不放） */
   var SHOW_DELAY = 350
-  var MAX_MS = 12000
+  /** 加载层露出超过这个时间还没撤，就告诉访客我们在做什么 */
+  var HINT_DELAY = 1000
+  var MAX_MS = 30000
 
   var start = Date.now()
+  var hintTimer = 0
   var contentReady = false
   var shown = false
   var removed = false
@@ -41,6 +44,19 @@
     shown = true
     var el = bootEl()
     if (el) el.classList.add('is-visible')
+    window.clearTimeout(hintTimer)
+    hintTimer = window.setTimeout(showHint, HINT_DELAY)
+  }
+
+  /** 加载层停留超过 1s：补一句「正在加速构建」，别让人以为卡死 */
+  function showHint() {
+    if (removed) return
+    var el = bootEl()
+    if (!el || el.querySelector('.boot-hint')) return
+    var hint = document.createElement('p')
+    hint.className = 'boot-hint'
+    hint.textContent = '请稍后，我们正在加速构建'
+    el.appendChild(hint)
   }
 
   function remove() {
