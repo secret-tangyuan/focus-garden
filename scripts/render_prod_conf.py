@@ -105,7 +105,9 @@ def render(text: str, extra: dict) -> str:
 
 
 hashes = inline_script_hashes()
-hashes_text = (" ".join(hashes)) if hashes else "'unsafe-inline'"
+if not hashes:
+    raise SystemExit("构建产物里没有内联可执行脚本，算不出哈希，拒绝生成降级 CSP")
+hashes_text = " ".join(hashes)
 print("内联脚本哈希:", hashes_text)
 
 template = open(os.path.join(ROOT, "deploy/nginx/prod.conf.template"), encoding="utf-8").read()

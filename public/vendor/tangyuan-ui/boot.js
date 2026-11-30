@@ -2,8 +2,8 @@
  * 首屏加载层控制脚本
  *
  * 为什么是同源外链而不是内联 <script>：
- *   主站 CSP 为 `script-src 'self'`（无 unsafe-inline），内联脚本会被浏览器直接拦掉。
- *   内联 <style> 是允许的（style-src 含 'unsafe-inline'），所以样式走 index.html 内联。
+ *   内联脚本要进 CSP 的 sha256 白名单才不被拦，逻辑一改哈希就得重算；
+ *   同源外链脚本不受这条限制。
  *
  * 职责：
  *   1. 首帧前同步主题，避免加载层配色与站点主题不一致造成闪色
@@ -18,7 +18,7 @@
   var SHOW_DELAY = 350
   /** 加载层露出超过这个时间还没撤，就告诉访客我们在做什么 */
   var HINT_DELAY = 1000
-  var MAX_MS = 30000
+  var MAX_MS = 15000
 
   var start = Date.now()
   var hintTimer = 0
@@ -62,6 +62,8 @@
   function remove() {
     if (removed) return
     removed = true
+    window.clearTimeout(hintTimer)
+    window.clearTimeout(showTimer)
     var el = bootEl()
     if (!el) return
     el.classList.add('is-done')
